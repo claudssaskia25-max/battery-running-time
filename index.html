@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lithium Battery Runtime Calculator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f2f5f7;
+        padding:20px;
+    }
+
+    .container{
+        max-width:500px;
+        margin:auto;
+        background:white;
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        text-align:center;
+        color:#222;
+    }
+
+    label{
+        font-weight:bold;
+        margin-top:12px;
+        display:block;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:20px;
+        border:none;
+        background:#0b7dda;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#095fa3;
+    }
+
+    .result{
+        margin-top:20px;
+        padding:15px;
+        background:#eef7ee;
+        border-radius:10px;
+        font-size:18px;
+        font-weight:bold;
+        text-align:center;
+    }
+
+    .note{
+        margin-top:15px;
+        font-size:13px;
+        color:#555;
+    }
+</style>
+
+
+
+<div class="container">
+
+    <h2>🔋 Lithium Battery Runtime Calculator</h2>
+
+    <label>Battery Voltage (V)</label>
+    <input type="number" id="voltage" placeholder="Example: 48">
+
+    <label>Battery Capacity (Ah)</label>
+    <input type="number" id="capacity" placeholder="Example: 100">
+
+    <label>Load Power (Watts)</label>
+    <input type="number" id="load" placeholder="Example: 500">
+
+    <label>Usable Battery %</label>
+    <input type="number" id="dod" value="90">
+
+    <button onclick="computeRuntime()">Compute Runtime</button>
+
+    <div class="result" id="result">
+        Enter values then press compute
+    </div>
+
+    <div class="note">
+        Formula:<br>
+        Runtime = (Voltage × Ah × Usable %) ÷ Load Watts
+    </div>
+
+</div>
+
+<script>
+
+function computeRuntime(){
+
+    let voltage = parseFloat(document.getElementById("voltage").value);
+    let capacity = parseFloat(document.getElementById("capacity").value);
+    let load = parseFloat(document.getElementById("load").value);
+    let dod = parseFloat(document.getElementById("dod").value);
+
+    if(!voltage || !capacity || !load || !dod){
+        document.getElementById("result").innerHTML = "⚠️ Please complete all fields";
+        return;
+    }
+
+    let usable = dod / 100;
+
+    let wattHours = voltage * capacity * usable;
+
+    let hours = wattHours / load;
+
+    let wholeHours = Math.floor(hours);
+    let minutes = Math.round((hours - wholeHours) * 60);
+
+    document.getElementById("result").innerHTML =
+        "⏳ Estimated Runtime:<br>" +
+        wholeHours + " hour(s) and " + minutes + " minute(s)";
+}
+
+</script>
+
+
+<script src="./script.js"></script></body></html>
